@@ -1,0 +1,83 @@
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;min-height:100vh;
+ color:#07516b;
+ font-family:Arial,"Apple SD Gothic Neo",sans-serif;
+ padding:25px;
+ background:
+ radial-gradient(ellipse at 50% 0%,#ffffff 0%,transparent 65%),
+ linear-gradient(135deg,#dffaff,#a5eaff,#c8f5ff);
+}
+
+header{text-align:center;margin:20px 0 35px}
+
+h1{
+ font-size:clamp(35px,7vw,62px);
+ letter-spacing:12px;
+ color:#38bfe9;
+ text-shadow:0 0 12px #fff,0 0 28px #54d8ff;
+ margin:0;
+}
+
+.subtitle{
+ letter-spacing:5px;font-size:11px;
+ color:#248eaf;margin-top:10px
+}
+
+#clock{font-size:30px;letter-spacing:3px;margin-top:22px}
+#date{font-size:13px;color:#278aa8;margin-top:8px}
+
+main{
+ max-width:1100px;margin:auto;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+}
+
+.panel{
+ background:rgba(255,255,255,.13);
+ border:1px solid rgba(255,255,255,.85);
+ border-radius:14px;
+ padding:22px;
+ backdrop-filter:blur(2px);
+ box-shadow:
+ 0 0 18px rgba(40,190,240,.18),
+ inset 0 0 20px rgba(255,255,255,.18);
+}
+
+.panel h2{
+ font-size:15px;letter-spacing:3px;
+ color:#1689ae;margin:0 0 18px;
+ padding-bottom:12px;
+ border-bottom:1px solid rgba(50,180,220,.35);
+}
+
+.panel p,.panel li{font-size:14px;line-height:1.8}
+
+input,button{
+ background:rgba(255,255,255,.35);
+ border:1px solid #70d5f2;
+ color:#07516b;
+ border-radius:6px;padding:10px;
+}
+
+input{width:70%;max-width:100%}
+button{cursor:pointer;margin-left:5px}
+button:hover{background:rgba(255,255,255,.7)}
+ul{padding-left:20px}
+li{margin:7px 0}
+li button{padding:3px 8px;font-size:11px}
+.wide{grid-column:1/-1}
+.status{color:#159fc7;font-size:11px;letter-spacing:2px}
+footer{text-align:center;margin:35px;color:#278eae;font-size:10px;letter-spacing:3px}
+
+@media(max-width:650px){
+ body{padding:14px}
+ main{grid-template-columns:1fr}
+ .wide{grid-column:auto}
+ .panel{padding:18px}
+}
+</style>
