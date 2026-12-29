@@ -1,83 +1,560 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a8eaff">
+<title>SOPHIA | Personal AI Assistant</title>
+
 <style>
 *{box-sizing:border-box}
 
-body{
- margin:0;min-height:100vh;
- color:#07516b;
- font-family:Arial,"Apple SD Gothic Neo",sans-serif;
- padding:25px;
- background:
- radial-gradient(ellipse at 50% 0%,#ffffff 0%,transparent 65%),
- linear-gradient(135deg,#dffaff,#a5eaff,#c8f5ff);
+:root{
+ --blue:#38c7f4;
+ --deep:#087b9e;
+ --line:rgba(255,255,255,.88);
+ --glass:rgba(255,255,255,.10);
+ --text:#07516b;
 }
 
-header{text-align:center;margin:20px 0 35px}
-
-h1{
- font-size:clamp(35px,7vw,62px);
- letter-spacing:12px;
- color:#38bfe9;
- text-shadow:0 0 12px #fff,0 0 28px #54d8ff;
+body{
  margin:0;
+ min-height:100vh;
+ padding:22px;
+ color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+ background:
+ radial-gradient(ellipse at 15% 5%,#fff 0%,transparent 40%),
+ radial-gradient(ellipse at 90% 85%,#8ee8ff 0%,transparent 45%),
+ linear-gradient(135deg,#dffaff,#a5eaff 50%,#c7f5ff);
+ background-attachment:fixed;
+}
+
+header{
+ text-align:center;
+ padding:32px 10px 28px;
+}
+
+.logo{
+ font-size:clamp(42px,8vw,72px);
+ font-weight:200;
+ letter-spacing:15px;
+ color:#25bde9;
+ text-shadow:0 0 12px white,0 0 30px #45d4ff;
 }
 
 .subtitle{
- letter-spacing:5px;font-size:11px;
- color:#248eaf;margin-top:10px
+ font-size:11px;
+ letter-spacing:5px;
+ color:#248ba9;
+ margin-top:8px;
 }
 
-#clock{font-size:30px;letter-spacing:3px;margin-top:22px}
-#date{font-size:13px;color:#278aa8;margin-top:8px}
+#clock{
+ font-size:34px;
+ font-weight:200;
+ letter-spacing:4px;
+ margin-top:24px;
+ color:#087da2;
+ text-shadow:0 0 12px white;
+}
+
+#date{
+ font-size:13px;
+ margin-top:7px;
+ color:#348ca6;
+}
+
+.system{
+ margin-top:17px;
+ font-size:11px;
+ letter-spacing:3px;
+ color:#159fc4;
+}
 
 main{
- max-width:1100px;margin:auto;
+ width:100%;
+ max-width:1150px;
+ margin:auto;
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:18px;
+ gap:20px;
 }
 
 .panel{
- background:rgba(255,255,255,.13);
- border:1px solid rgba(255,255,255,.85);
- border-radius:14px;
- padding:22px;
+ min-width:0;
+ padding:23px;
+ border:1px solid var(--line);
+ border-radius:17px;
+ background:rgba(255,255,255,.075);
  backdrop-filter:blur(2px);
+ -webkit-backdrop-filter:blur(2px);
  box-shadow:
- 0 0 18px rgba(40,190,240,.18),
- inset 0 0 20px rgba(255,255,255,.18);
+ 0 0 20px rgba(45,190,240,.13),
+ inset 0 0 20px rgba(255,255,255,.13);
 }
 
 .panel h2{
- font-size:15px;letter-spacing:3px;
- color:#1689ae;margin:0 0 18px;
- padding-bottom:12px;
- border-bottom:1px solid rgba(50,180,220,.35);
+ margin:0 0 18px;
+ padding-bottom:13px;
+ border-bottom:1px solid rgba(30,165,205,.25);
+ color:#0785aa;
+ font-size:14px;
+ font-weight:600;
+ letter-spacing:3px;
 }
 
-.panel p,.panel li{font-size:14px;line-height:1.8}
+.panel p{
+ font-size:14px;
+ line-height:1.7;
+}
+
+.wide{grid-column:1/-1}
 
 input,button{
- background:rgba(255,255,255,.35);
- border:1px solid #70d5f2;
- color:#07516b;
- border-radius:6px;padding:10px;
+ font:inherit;
+ border-radius:8px;
+ padding:11px;
 }
 
-input{width:70%;max-width:100%}
-button{cursor:pointer;margin-left:5px}
-button:hover{background:rgba(255,255,255,.7)}
-ul{padding-left:20px}
-li{margin:7px 0}
-li button{padding:3px 8px;font-size:11px}
-.wide{grid-column:1/-1}
-.status{color:#159fc7;font-size:11px;letter-spacing:2px}
-footer{text-align:center;margin:35px;color:#278eae;font-size:10px;letter-spacing:3px}
+input{
+ width:100%;
+ min-width:0;
+ color:#07516b;
+ background:rgba(255,255,255,.35);
+ border:1px solid rgba(55,175,215,.55);
+ outline:none;
+}
 
-@media(max-width:650px){
- body{padding:14px}
- main{grid-template-columns:1fr}
+input::placeholder{color:#65a9bb}
+
+input:focus{
+ border-color:#21bde9;
+ box-shadow:0 0 9px rgba(35,190,235,.25);
+}
+
+button{
+ border:1px solid rgba(40,170,210,.6);
+ color:#087596;
+ background:rgba(255,255,255,.38);
+ cursor:pointer;
+}
+
+button:hover{background:rgba(255,255,255,.75)}
+
+.add-row{
+ display:flex;
+ gap:8px;
+ margin-bottom:14px;
+}
+
+.add-row input{flex:1}
+.add-row button{white-space:nowrap}
+
+ul{
+ list-style:none;
+ padding:0;
+ margin:0;
+}
+
+.item{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 2px;
+ border-bottom:1px solid rgba(60,165,195,.17);
+ font-size:13px;
+}
+
+.item-main{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+
+.item-main input{width:auto}
+
+.item button{
+ padding:5px 9px;
+ font-size:11px;
+ flex-shrink:0;
+}
+
+.completed{
+ text-decoration:line-through;
+ opacity:.55;
+}
+
+.empty{
+ color:#4d9cb1;
+ font-size:13px;
+ padding:10px 0;
+}
+
+.info-label{
+ color:#168eaf;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.info-text{
+ color:#367e94;
+ font-size:13px;
+ line-height:1.8;
+}
+
+.movie-group{
+ color:#138bad;
+ font-size:12px;
+ letter-spacing:2px;
+ margin:18px 0 8px;
+}
+
+.movie-count{
+ font-size:12px;
+ color:#248da8;
+ margin-bottom:12px;
+}
+
+footer{
+ text-align:center;
+ padding:35px 10px 20px;
+ color:#398fa8;
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+@media(max-width:680px){
+ body{padding:12px}
+ header{padding:25px 5px}
+ main{grid-template-columns:1fr;gap:14px}
  .wide{grid-column:auto}
  .panel{padding:18px}
+ .logo{letter-spacing:9px}
 }
 </style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">SOPHIA</div>
+ <div class="subtitle">YOUR PERSONAL AI ASSISTANT</div>
+ <div id="clock">00:00:00</div>
+ <div id="date"></div>
+ <div class="system">◉ SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+<section class="panel">
+ <h2>01 / SCHEDULE</h2>
+ <p class="info-label">MY SCHEDULE</p>
+ <div class="add-row">
+  <input id="scheduleDate" type="datetime-local" aria-label="일정 날짜와 시간">
+ </div>
+ <div class="add-row">
+  <input id="scheduleName" placeholder="일정 이름을 입력해 줘">
+  <button id="addSchedule">추가</button>
+ </div>
+ <ul id="scheduleList"></ul>
+</section>
+
+<section class="panel">
+ <h2>02 / TASK MANAGER</h2>
+ <p class="info-label">TO-DO LIST</p>
+ <div class="add-row">
+  <input id="taskName" placeholder="새로운 할 일 입력">
+  <button id="addTask">추가</button>
+ </div>
+ <ul id="taskList"></ul>
+</section>
+
+<section class="panel">
+ <h2>03 / WEATHER</h2>
+ <p class="info-label">SUWON · GYEONGGI-DO</p>
+ <p class="info-text">
+  수원 날씨 정보 영역<br>
+  실시간 기온·습도·강수량·예보를 표시할 수 있도록 구성했어.
+ </p>
+ <p class="empty">실시간 날씨 서비스 연결 대기 중</p>
+</section>
+
+<section class="panel">
+ <h2>04 / DAILY NEWS</h2>
+ <p class="info-label">WORLD & KOREA</p>
+ <p class="info-text">
+  국내외 주요 뉴스 영역<br>
+  정치 · 경제 · 사회 · 문화
+ </p>
+ <p class="empty">뉴스 수집 서비스 연결 대기 중</p>
+</section>
+
+<section class="panel wide">
+ <h2>05 / MARVEL CINEMATIC UNIVERSE</h2>
+ <p class="info-label">MY MARVEL WATCHLIST</p>
+ <div id="movieCount" class="movie-count"></div>
+ <div class="movie-group">INFINITY SAGA</div>
+ <ul id="infinityList"></ul>
+ <div class="movie-group">MULTIVERSE SAGA</div>
+ <ul id="multiverseList"></ul>
+</section>
+
+</main>
+
+<footer>
+ SOPHIA ARTIFICIAL INTELLIGENCE SYSTEM
+</footer>
+
+<script>
+/* 실시간 시계 */
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").textContent=
+ now.toLocaleTimeString("ko-KR",{hour12:false});
+ document.getElementById("date").textContent=
+ now.toLocaleDateString("ko-KR",{
+  year:"numeric",month:"long",day:"numeric",weekday:"long"
+ });
+}
+updateClock();
+setInterval(updateClock,1000);
+
+/* 브라우저 저장 데이터 */
+function getData(key){
+ try{return JSON.parse(localStorage.getItem(key)||"[]")}
+ catch(e){return []}
+}
+function saveData(key,data){
+ localStorage.setItem(key,JSON.stringify(data));
+}
+
+/* 일정 */
+function renderSchedules(){
+ const list=document.getElementById("scheduleList");
+ const items=getData("sophiaSchedules");
+ list.replaceChildren();
+
+ items.sort((a,b)=>a.date.localeCompare(b.date));
+
+ if(!items.length){
+  list.innerHTML='<li class="empty">등록된 일정이 없어.</li>';
+  return;
+ }
+
+ items.forEach((item,index)=>{
+  const li=document.createElement("li");
+  li.className="item";
+
+  const main=document.createElement("div");
+  main.className="item-main";
+
+  const span=document.createElement("span");
+  const date=new Date(item.date);
+  span.textContent=
+   date.toLocaleString("ko-KR",{dateStyle:"short",timeStyle:"short"})
+   +" · "+item.name;
+
+  const del=document.createElement("button");
+  del.textContent="삭제";
+  del.addEventListener("click",()=>{
+   const data=getData("sophiaSchedules");
+   data.splice(index,1);
+   saveData("sophiaSchedules",data);
+   renderSchedules();
+  });
+
+  main.append(span);
+  li.append(main,del);
+  list.append(li);
+ });
+}
+
+document.getElementById("addSchedule").addEventListener("click",()=>{
+ const name=document.getElementById("scheduleName").value.trim();
+ const date=document.getElementById("scheduleDate").value;
+
+ if(!name||!date){
+  alert("일정 이름과 날짜를 입력해 줘.");
+  return;
+ }
+
+ const items=getData("sophiaSchedules");
+ items.push({name,date});
+ saveData("sophiaSchedules",items);
+
+ document.getElementById("scheduleName").value="";
+ document.getElementById("scheduleDate").value="";
+ renderSchedules();
+});
+
+/* 할 일 */
+function renderTasks(){
+ const list=document.getElementById("taskList");
+ const items=getData("sophiaTasks");
+ list.replaceChildren();
+
+ if(!items.length){
+  list.innerHTML='<li class="empty">등록된 할 일이 없어.</li>';
+  return;
+ }
+
+ items.forEach((item,index)=>{
+  const li=document.createElement("li");
+  li.className="item";
+
+  const main=document.createElement("div");
+  main.className="item-main";
+
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.checked=item.done;
+  check.setAttribute("aria-label","완료 여부");
+
+  check.addEventListener("change",()=>{
+   const data=getData("sophiaTasks");
+   data[index].done=check.checked;
+   saveData("sophiaTasks",data);
+   renderTasks();
+  });
+
+  const text=document.createElement("span");
+  text.textContent=item.name;
+  if(item.done)text.className="completed";
+
+  const del=document.createElement("button");
+  del.textContent="삭제";
+  del.addEventListener("click",()=>{
+   const data=getData("sophiaTasks");
+   data.splice(index,1);
+   saveData("sophiaTasks",data);
+   renderTasks();
+  });
+
+  main.append(check,text);
+  li.append(main,del);
+  list.append(li);
+ });
+}
+
+document.getElementById("addTask").addEventListener("click",()=>{
+ const input=document.getElementById("taskName");
+ const name=input.value.trim();
+ if(!name)return;
+
+ const items=getData("sophiaTasks");
+ items.push({name,done:false});
+ saveData("sophiaTasks",items);
+ input.value="";
+ renderTasks();
+});
+
+document.getElementById("taskName").addEventListener("keydown",e=>{
+ if(e.key==="Enter")document.getElementById("addTask").click();
+});
+
+/* 마블 영화 목록 */
+const movies=[
+ {name:"아이언맨 (2008)",group:1,done:true},
+ {name:"인크레더블 헐크 (2008)",group:1,done:true},
+ {name:"아이언맨 2 (2010)",group:1,done:true},
+ {name:"토르 (2011)",group:1,done:true},
+ {name:"퍼스트 어벤져 (2011)",group:1,done:true},
+ {name:"어벤져스 (2012)",group:1,done:true},
+ {name:"아이언맨 3 (2013)",group:1},
+ {name:"토르: 다크 월드 (2013)",group:1},
+ {name:"캡틴 아메리카: 윈터 솔져 (2014)",group:1},
+ {name:"가디언즈 오브 갤럭시 (2014)",group:1},
+ {name:"어벤져스: 에이지 오브 울트론 (2015)",group:1},
+ {name:"앤트맨 (2015)",group:1},
+ {name:"캡틴 아메리카: 시빌 워 (2016)",group:1},
+ {name:"닥터 스트레인지 (2016)",group:1},
+ {name:"가디언즈 오브 갤럭시 VOL. 2 (2017)",group:1},
+ {name:"스파이더맨: 홈커밍 (2017)",group:1},
+ {name:"토르: 라그나로크 (2017)",group:1},
+ {name:"블랙 팬서 (2018)",group:1},
+ {name:"어벤져스: 인피니티 워 (2018)",group:1},
+ {name:"앤트맨과 와스프 (2018)",group:1},
+ {name:"캡틴 마블 (2019)",group:1},
+ {name:"어벤져스: 엔드게임 (2019)",group:1},
+ {name:"스파이더맨: 파 프롬 홈 (2019)",group:1},
+ {name:"블랙 위도우 (2021)",group:2},
+ {name:"샹치와 텐 링즈의 전설 (2021)",group:2},
+ {name:"이터널스 (2021)",group:2},
+ {name:"스파이더맨: 노 웨이 홈 (2021)",group:2},
+ {name:"닥터 스트레인지: 대혼돈의 멀티버스 (2022)",group:2},
+ {name:"토르: 러브 앤 썬더 (2022)",group:2},
+ {name:"블랙 팬서: 와칸다 포에버 (2022)",group:2},
+ {name:"앤트맨과 와스프: 퀀텀매니아 (2023)",group:2},
+ {name:"가디언즈 오브 갤럭시 VOL. 3 (2023)",group:2},
+ {name:"더 마블스 (2023)",group:2},
+ {name:"데드풀과 울버린 (2024)",group:2},
+ {name:"캡틴 아메리카: 브레이브 뉴 월드 (2025)",group:2},
+ {name:"썬더볼츠* (2025)",group:2},
+ {name:"판타스틱 4: 새로운 출발 (2025)",group:2},
+ {name:"스파이더맨: 브랜드 뉴 데이 (2026)",group:2},
+ {name:"어벤져스: 둠스데이 (2026)",group:2}
+];
+
+function renderMovies(){
+ const saved=getData("sophiaMovies");
+ const infinity=document.getElementById("infinityList");
+ const multiverse=document.getElementById("multiverseList");
+ infinity.replaceChildren();
+ multiverse.replaceChildren();
+
+ let completed=0;
+
+ movies.forEach((movie,index)=>{
+  const isDone=saved.includes(index)||(!saved.length&&movie.done);
+  if(isDone)completed++;
+
+  const li=document.createElement("li");
+  li.className="item";
+
+  const main=document.createElement("div");
+  main.className="item-main";
+
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.checked=isDone;
+  check.setAttribute("aria-label",movie.name+" 관람 완료");
+
+  check.addEventListener("change",()=>{
+   let data=getData("sophiaMovies");
+   if(data.length===0){
+    data=movies.map((m,i)=>m.done?i:-1).filter(i=>i!==-1);
+   }
+   if(check.checked){
+    if(!data.includes(index))data.push(index);
+   }else{
+    data=data.filter(i=>i!==index);
+   }
+   saveData("sophiaMovies",data);
+   renderMovies();
+  });
+
+  const name=document.createElement("span");
+  name.textContent=movie.name;
+  if(isDone)name.className="completed";
+
+  main.append(check,name);
+  li.append(main);
+  (movie.group===1?infinity:multiverse).append(li);
+ });
+
+ document.getElementById("movieCount").textContent=
+ completed+" / "+movies.length+"편 관람 완료";
+}
+
+renderSchedules();
+renderTasks();
+renderMovies();
+</script>
+
+</body>
+</html>
